@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prazo dos Apostadores</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+}
+
+h1{
+    color:#ff4444;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+#contador{
+    font-size:3rem;
+    font-weight:bold;
+    margin:20px 0;
+    color:#00ff88;
+}
+
+.frase{
+    margin-top:20px;
+    font-size:1.2rem;
+    color:#ccc;
+}
+
+.aviso{
+    margin-top:30px;
+    color:#ffaa00;
+    font-size:1.1rem;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💸 PRAZO PARA OS APOSTADORES CALOTEIROS PAGAREM 💸</h1>
+
+    <p>Contagem regressiva até o vencimento da dívida:</p>
+
+    <div id="contador">Carregando...</div>
+
+    <div class="frase">
+        Cada segundo que passa é mais um segundo sem Pix.
+    </div>
+
+    <div class="aviso">
+        Após o prazo, os devedores estarão oficialmente sujeitos a zoação eterna.
+    </div>
+</div>
+
+<script>
+
+// ALTERE A DATA ABAIXO
+const dataFinal = new Date("2026-07-29T23:59:59");
+
+function atualizar() {
+
+    const agora = new Date();
+    const diferenca = dataFinal - agora;
+
+    if(diferenca <= 0){
+        document.getElementById("contador").innerHTML =
+        "🚨 PRAZO ENCERRADO 🚨<br>OS CALOTEIROS VENCERAM...";
+        return;
+    }
+
+    const dias = Math.floor(diferenca / (1000*60*60*24));
+    const horas = Math.floor((diferenca % (1000*60*60*24)) / (1000*60*60));
+    const minutos = Math.floor((diferenca % (1000*60*60)) / (1000*60));
+    const segundos = Math.floor((diferenca % (1000*60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}
+
+setInterval(atualizar,1000);
+atualizar();
+
+</script>
+
+</body>
+</html>
